@@ -7,7 +7,10 @@ const input = {
   sources: {
     "rwa/CollateralRegistry.sol": { content: readFileSync(dir + "CollateralRegistry.sol", "utf8") },
     "rwa/LendingPool.sol": { content: readFileSync(dir + "LendingPool.sol", "utf8") },
+    "rwa/PPIFeedAdapter.sol": { content: readFileSync(dir + "PPIFeedAdapter.sol", "utf8") },
+    "rwa/SignedFeedAdapter.sol": { content: readFileSync(dir + "SignedFeedAdapter.sol", "utf8") },
     "rwa/Mocks.sol": { content: readFileSync(dir + "Mocks.sol", "utf8") },
+    "Canary.sol": { content: readFileSync(dir + "../Canary.sol", "utf8") },
   },
   settings: {
     optimizer: { enabled: true, runs: 200 },
