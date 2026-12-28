@@ -1,4 +1,4 @@
 {
-  "signature": "{\"healthy\":false,\"fresh\":false,\"reasons\":[\"oracle_price_stale:1233432s\"],\"warnings\":[\"stale_inputs:14\"]}",
-  "at": "2026-12-28T12:23:37.751Z"
+  "signature": "{\"healthy\":false,\"fresh\":false,\"reasons\":[\"oracle_price_stale:1240369s\"],\"warnings\":[\"stale_inputs:14\"]}",
+  "at": "2026-12-28T14:19:15.192Z"
 }
