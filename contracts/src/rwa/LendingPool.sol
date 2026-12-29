@@ -3,6 +3,10 @@ pragma solidity ^0.8.24;
 
 import {CollateralRegistry} from "./CollateralRegistry.sol";
 
+interface IRiskReserve {
+    function cover(uint256 shortfall) external returns (uint256 covered);
+}
+
 interface IERC20 {
     function transfer(address to, uint256 amount) external returns (bool);
     function transferFrom(address from, address to, uint256 amount) external returns (bool);
@@ -18,6 +22,8 @@ contract LendingPool {
     IERC20 public immutable usdc;
     CollateralRegistry public immutable registry;
     address public owner;
+    /// @dev Optional first-loss buffer: when a bad debt is written off, the reserve covers first.
+    address public riskReserve;
 
     /// @dev utilization-based rate: rate = base + slope * utilization, per second, 1e18 scale.
     ///      utilization = totalDebt / totalSupplyAssets. Both terms are bounded by MAX_RATE.
@@ -57,6 +63,7 @@ contract LendingPool {
     event AllowedSet(address indexed who, bool ok);
     event PausedSet(bool paused);
     event BadDebt(address indexed who, uint256 shortfall);
+    event ReserveCovered(address indexed who, uint256 covered);
     event DebtCeilingSet(uint256 amount);
 
     error NotOwner();
@@ -128,6 +135,10 @@ contract LendingPool {
     function setDebtCeiling(uint256 amount) external onlyOwner {
         debtCeiling = amount;
         emit DebtCeilingSet(amount);
+    }
+
+    function setRiskReserve(address reserve) external onlyOwner {
+        riskReserve = reserve;
     }
 
     function setPaused(bool v) external onlyOwner {
@@ -249,8 +260,16 @@ contract LendingPool {
         if (repay > 0) require(usdc.transferFrom(msg.sender, address(this), repay), "pull");
         if (debt > repay) {
             uint256 shortfall = debt - repay;
-            uint256 cut = shortfall > totalSupplyAssets ? totalSupplyAssets : shortfall;
-            totalSupplyAssets -= cut; // lenders absorb the loss
+            uint256 covered = 0;
+            if (riskReserve != address(0)) {
+                try IRiskReserve(riskReserve).cover(shortfall) returns (uint256 c) {
+                    covered = c > shortfall ? shortfall : c;
+                } catch { /* reserve failure must never block liquidation */ }
+                if (covered > 0) emit ReserveCovered(who, covered);
+            }
+            uint256 uncovered = shortfall - covered;
+            uint256 cut = uncovered > totalSupplyAssets ? totalSupplyAssets : uncovered;
+            totalSupplyAssets -= cut; // lenders absorb only what the reserve could not cover
             emit BadDebt(who, shortfall);
         }
 
