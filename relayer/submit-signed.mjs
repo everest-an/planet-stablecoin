@@ -92,3 +92,7 @@ for (const p of usable) {
   }
 }
 console.log(`submitted ${ok}/${usable.length}`);
+if (ok === 0) {
+  console.error("no payload was accepted - the index is still stale (check the relayer balance / RPC)");
+  process.exit(1);
+}
