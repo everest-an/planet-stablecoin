@@ -182,6 +182,7 @@ contract LendingPool {
 
     function withdrawCollateral(address token, uint256 amount) external nonReentrant {
         if (amount == 0 || amount > collateral[msg.sender][token]) revert BadInput();
+        _accrue(); // C1: the health check must use debt accrued to now, not to the last interaction
         collateral[msg.sender][token] -= amount;
         if (!_healthy(msg.sender)) revert Unhealthy();
         require(IERC20(token).transfer(msg.sender, amount), "push");

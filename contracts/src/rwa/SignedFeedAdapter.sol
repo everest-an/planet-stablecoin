@@ -99,6 +99,8 @@ contract SignedFeedAdapter is IPriceFeed {
     function submit(Payload calldata p, bytes calldata sigs) external {
         if (p.assetId != assetId) revert WrongAsset();
         if (p.timestamp <= lastUpdate) revert Stale();
+        // C2: a mis-signed far-future timestamp would stall every later submission until it passes.
+        if (p.timestamp > block.timestamp + 5 minutes) revert BadInput();
         if (p.price1e18 == 0 || p.quality > 2) revert BadInput();
         if (!_verify(digest(p), sigs)) revert BadSignature();
         price1e18 = p.price1e18;
