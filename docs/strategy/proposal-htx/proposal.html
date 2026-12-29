@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Planet — Proposal for HTX / Tron</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--paper:#fff;--ink:#0f0f0f;--muted:#6b6b6b;--hair:rgba(15,15,15,.14);--hair2:rgba(15,15,15,.34);--signal:#c2401c;--sans:'Space Grotesk',system-ui,'Segoe UI',sans-serif;--mono:'DM Mono',ui-monospace,Menlo,monospace}
+  @page{size:A4;margin:0}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#e9e9e9}
+  body{font-family:var(--sans);color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .page{width:210mm;height:297mm;background:var(--paper);margin:0 auto 8mm;padding:18mm 16mm 18mm;position:relative;overflow:hidden;page-break-after:always}
+  .page:last-child{page-break-after:auto}
+  @media print{html,body{background:#fff}.page{margin:0}}
+  .foot{position:absolute;left:16mm;right:16mm;bottom:8mm;display:flex;justify-content:space-between;font-family:var(--mono);font-size:7.5pt;color:var(--muted);border-top:1px solid var(--hair);padding-top:2mm}
+  .kicker{font-family:var(--mono);font-size:8pt;letter-spacing:.12em;text-transform:uppercase;color:var(--signal);margin:0 0 4mm}
+  h1{font-size:28pt;line-height:1.12;margin:0 0 5mm;letter-spacing:-.01em}
+  h2{font-size:15pt;margin:0 0 3mm}
+  h3{font-size:10.5pt;margin:5mm 0 1.5mm}
+  p,li{font-size:9.3pt;line-height:1.6;margin:0 0 2.6mm}
+  ul{padding-left:5mm;margin:0 0 2.6mm}
+  .lead{font-size:11pt;line-height:1.5;color:#2a2a2a}
+  .muted{color:var(--muted)} .mono{font-family:var(--mono);font-size:8.2pt}
+  table{width:100%;border-collapse:collapse;margin:2mm 0 4mm;font-size:8.6pt}
+  th,td{text-align:left;padding:2mm 2.4mm;border-bottom:1px solid var(--hair);vertical-align:top}
+  th{font-family:var(--mono);font-size:7.6pt;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:500}
+  td.num{text-align:right;font-family:var(--mono)}
+  .box{border:1px solid var(--hair2);padding:4mm 5mm;margin:3mm 0 4mm;background:#fafafa}
+  .box p:last-child{margin-bottom:0}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm}
+  .stat{border-top:2px solid var(--ink);padding-top:2mm}
+  .stat b{display:block;font-size:16pt;font-family:var(--mono);line-height:1.1}
+  .stat span{font-size:8pt;color:var(--muted)}
+  .tag{display:inline-block;font-family:var(--mono);font-size:7pt;letter-spacing:.06em;border:1px solid var(--hair2);padding:.6mm 1.6mm;margin-right:1.5mm;text-transform:uppercase}
+  .rule{border:0;border-top:1px solid var(--ink);margin:6mm 0}
+  .cover-sub{font-size:12pt;color:#333;margin:0 0 10mm;line-height:1.5}
+  svg{display:block;margin:2mm 0 3mm}
+  svg text{font-family:var(--sans)}
+  .small{font-size:8pt;color:var(--muted)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+</style>
+</head>
+<body>
+
+<!-- 01 cover -->
+<section class="page">
+  <p class="kicker">Proposal · HTX / Tron · 2026-11</p>
+  <h1>Planet<br>The collateral layer for tokenized commodities</h1>
+  <p class="cover-sub">A lending market where borrowers pledge tokenized commodities, lenders supply USDT / USDC, and the protocol prices collateral by the <b>quality of its data</b>.</p>
+  <div class="grid3" style="margin-top:14mm">
+    <div class="stat"><b>14</b><span>commodities in the PPI index (live on Arbitrum)</span></div>
+    <div class="stat"><b>2-of-3</b><span>signed pull oracle; single-key path disabled</span></div>
+    <div class="stat"><b>49</b><span>contract assertions passing; 3 self-audit rounds</span></div>
+  </div>
+  <hr class="rule">
+  <p class="small">This proposal is for discussion. It is not an offer, not a promise of yield, and not investment advice. Contracts are self-audited only; no external audit yet. No deposit product is open.</p>
+  <div class="foot"><span>Planet · proposal for HTX / Tron</span><span>01 / 05</span></div>
+</section>
+
+<!-- 02 product -->
+<section class="page">
+  <p class="kicker">01 · the product</p>
+  <h2>What Planet is</h2>
+  <p class="lead">Tokenized commodities have no funding market. Planet connects holders who want liquidity with lenders who want yield — and prices the collateral risk using on-chain data quality.</p>
+  <table>
+    <tr><th>role</th><th>provides</th><th>gets</th></tr>
+    <tr><td>Issuer</td><td>real asset, legal claim, redemption terms, attestation</td><td>a new financing venue for its token</td></tr>
+    <tr><td>Custodian</td><td>the underlying asset</td><td>—</td></tr>
+    <tr><td><b>Planet</b></td><td>asset onboarding, valuation, collateral risk, matching, liquidation rules</td><td>fee share</td></tr>
+    <tr><td>Lender</td><td>USDT / USDC</td><td>interest paid by borrowers</td></tr>
+    <tr><td>Borrower</td><td>tokenized commodity collateral</td><td>a stablecoin loan without selling</td></tr>
+  </table>
+  <h3>What makes it different: data-quality LTV</h3>
+  <p>Every asset carries a risk state — <b>normal / caution / frozen</b> — published with its price. The same collateral gets a lower LTV when its feed degrades, and <b>zero new borrowing</b> when the feed is frozen. A bad print lowers the loan limit before it can hurt anyone.</p>
+  <h3>What Planet is not</h3>
+  <ul>
+    <li>Not a stablecoin, not a token issuer. We do not accept our own token as collateral.</li>
+    <li>Not a perp, not a DEX, not a yield-bearing stablecoin wrapper (rToken / RUSD are a different product class).</li>
+  </ul>
+  <h3>Which tokens would be supported</h3>
+  <p><b>Today:</b> none live — the pool is paused, the allow-list is empty, no external audit. <b>By design:</b> any token with a credible price feed — PAXG, XAUT (Ethereum; XAUT is also on Tron), later KAG / VNXAU, tokenized commodity ETF shares.</p>
+  <div class="foot"><span>01 · the product</span><span>02 / 05</span></div>
+</section>
+
+<!-- 03 architecture + asks -->
+<section class="page">
+  <p class="kicker">02 · architecture &amp; the ask</p>
+  <h2>Cost of capital and the risk reserve</h2>
+  <svg viewBox="0 0 560 130" width="100%" height="130" role="img" aria-label="lending architecture">
+    <g font-size="9">
+      <rect x="0" y="30" width="120" height="36" fill="#0f0f0f"/><text x="12" y="52" fill="#fff" font-size="8">Lenders (HTX anchor)</text>
+      <rect x="0" y="78" width="120" height="30" fill="none" stroke="#0f0f0f"/><text x="12" y="97" font-size="8">Borrowers</text>
+      <path d="M120 48 L200 48" stroke="#0f0f0f" marker-end="url(#a)"/><text x="126" y="42" font-family="DM Mono" font-size="6.5">USDT</text>
+      <rect x="200" y="30" width="140" height="78" fill="none" stroke="#c2401c"/><text x="214" y="50" fill="#c2401c" font-family="DM Mono" font-size="7">LENDING POOL</text>
+      <text x="214" y="68" font-size="8">utilisation rate</text><text x="214" y="82" font-size="8">collateral 1e18</text><text x="214" y="96" font-size="8">debt 1e6</text>
+      <path d="M200 96 L120 96" stroke="#0f0f0f" marker-end="url(#a)"/>
+      <path d="M340 48 L420 48" stroke="#0f0f0f" marker-end="url(#a)"/><text x="346" y="42" font-family="DM Mono" font-size="6.5">interest</text>
+      <rect x="420" y="30" width="140" height="36" fill="none" stroke="#0f0f0f"/><text x="432" y="52" font-size="8">Lender claims</text>
+      <path d="M340 82 L420 82" stroke="#c2401c" marker-end="url(#b)"/><text x="346" y="76" font-family="DM Mono" font-size="6.5" fill="#c2401c">10–20% of interest</text>
+      <rect x="420" y="66" width="140" height="42" fill="none" stroke="#c2401c"/><text x="432" y="84" fill="#c2401c" font-size="8">RISK RESERVE</text><text x="432" y="99" font-size="7">covers bad debt first</text>
+      <defs><marker id="a" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#0f0f0f"/></marker><marker id="b" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#c2401c"/></marker></defs>
+    </g>
+  </svg>
+  <p><b>Risk reserve (built and tested).</b> A first-loss buffer funded by a share of protocol fees and, if an anchor partner joins, by that commitment. On a bad-debt event the reserve pays first; only the uncovered remainder is socialised to lenders. Tested: a 4,000 shortfall with a 1,000 reserve leaves lenders losing 3,000, not 4,000.</p>
+  <p><b>Cost of capital — two options.</b> <b>A.</b> HTX ecosystem deposits USDT as an anchor lender at an agreed rate (reference 3%); the borrow rate floats with utilisation (5–8%), the spread funds the reserve and protocol revenue. <b>B.</b> Tranches: senior = HTX anchor (fixed), junior = other lenders (floating, first loss).</p>
+  <h2 style="margin-top:6mm">Three things we are asking for</h2>
+  <table>
+    <tr><th>#</th><th>ask</th><th class="num">size</th><th>in return</th></tr>
+    <tr><td>1</td><td><b>Anchor USDT liquidity</b> (Tron, or the launch chain)</td><td class="num">$1–5M</td><td>agreed-rate yield + governance observer seat</td></tr>
+    <tr><td>2</td><td><b>First-loss reserve / bad-debt backstop</b></td><td class="num">$300k–1M</td><td>initial funder of the risk reserve</td></tr>
+    <tr><td>3</td><td><b>Joint external audit</b> (fund or introduce a firm)</td><td class="num">$15–40k</td><td>joint publication of the report</td></tr>
+  </table>
+  <p class="small">Also to discuss: HTX Wallet / Earn distribution, Tron (TVM) port and audit capacity, compliance introduction.</p>
+  <div class="foot"><span>02 · architecture &amp; the ask</span><span>03 / 05</span></div>
+</section>
+
+<!-- 04 term loan -->
+<section class="page">
+  <p class="kicker">03 · term loan — fixed rate, matched term</p>
+  <h2>Term Loan: a fixed cost for the anchor, a fixed rate for the borrower</h2>
+  <p class="lead">The floating pool prices by utilisation. Institutions need the opposite: a known rate for a known period. The Term Loan sits next to the pool and uses the same collateral registry, the same data-quality states and the same risk reserve.</p>
+  <svg viewBox="0 0 560 118" width="100%" height="118" role="img" aria-label="term loan flow">
+    <g font-size="9">
+      <rect x="0" y="30" width="130" height="50" fill="#0f0f0f"/><text x="12" y="50" fill="#fff" font-size="8">Anchor (HTX)</text><text x="12" y="66" fill="#fff" font-family="DM Mono" font-size="7">USDT · 6–18m · 3%</text>
+      <path d="M130 55 L205 55" stroke="#0f0f0f" marker-end="url(#a)"/>
+      <rect x="205" y="30" width="140" height="50" fill="none" stroke="#c2401c"/><text x="217" y="50" fill="#c2401c" font-family="DM Mono" font-size="7">TERM FACILITY</text><text x="217" y="66" font-size="8">fixed · matched</text>
+      <path d="M345 55 L420 55" stroke="#0f0f0f" marker-end="url(#a)"/><text x="350" y="47" font-family="DM Mono" font-size="6.5">5–8% fixed</text>
+      <rect x="420" y="30" width="140" height="50" fill="none" stroke="#0f0f0f"/><text x="432" y="50" font-size="8">Borrower</text><text x="432" y="66" font-size="7">collateral PAXG / XAUT</text>
+      <path d="M420 95 L345 95" stroke="#6b6b6b" marker-end="url(#b)"/><text x="350" y="110" font-family="DM Mono" font-size="6.5" fill="#6b6b6b">principal + interest at maturity</text>
+      <rect x="205" y="86" width="140" height="22" fill="none" stroke="#c2401c" stroke-dasharray="3 3"/><text x="213" y="101" font-family="DM Mono" font-size="6.5" fill="#c2401c">spread → reserve + protocol</text>
+      <defs><marker id="a" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#0f0f0f"/></marker><marker id="b" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#6b6b6b"/></marker></defs>
+    </g>
+  </svg>
+  <table>
+    <tr><th>parameter</th><th>proposed value</th><th>why</th></tr>
+    <tr><td>term</td><td>6 / 12 / 18 months</td><td>matches institutional practice (peer benchmark: 18m average)</td></tr>
+    <tr><td>anchor rate</td><td>3% fixed (reference)</td><td>known cost of capital for HTX</td></tr>
+    <tr><td>borrower rate</td><td>5–8% fixed</td><td>term + LTV priced; the 2–5% spread is the business model</td></tr>
+    <tr><td>LTV normal / caution / frozen</td><td>60% / 50% / 0</td><td>more conservative than the pool (70%) because the term is long</td></tr>
+    <tr><td>liquidation threshold</td><td>75%</td><td>same engine, same data-quality guard</td></tr>
+    <tr><td>spread allocation</td><td>10–20% → RiskReserve</td><td>the reserve covers bad debt before any lender</td></tr>
+  </table>
+  <h3>Why HTX should prefer this to a pool</h3>
+  <ul>
+    <li><b>Fixed and known:</b> the anchor's USDT earns a contracted rate for a fixed term — no utilisation swings.</li>
+    <li><b>No bank run:</b> capital is locked to the loan's maturity; a lender cannot withdraw mid-loan.</li>
+    <li><b>Senior claim:</b> the first-loss reserve (your $300k–1M commitment) absorbs bad debt before the anchor.</li>
+  </ul>
+  <div class="foot"><span>03 · term loan</span><span>04 / 05</span></div>
+</section>
+
+<!-- 05 red lines + status -->
+<section class="page">
+  <p class="kicker">03 · red lines, status, next steps</p>
+  <h2>Red lines (will go into the agreement)</h2>
+  <ul>
+    <li><b>No yield promise.</b> 3% is a reference range, not a commitment; the rate is set by utilisation.</li>
+    <li><b>Audit before launch</b> — and we are happy to publish the report jointly.</li>
+    <li><b>No self-issued collateral.</b></li>
+    <li>Cost of capital and bad-debt responsibility written into the legal structure.</li>
+  </ul>
+  <h2 style="margin-top:6mm">Honest status (today)</h2>
+  <table>
+    <tr><th>layer</th><th>state</th></tr>
+    <tr><td>Contracts — registry, pool, 2 price adapters, risk reserve</td><td>Written, 49 assertions passing, 3 self-audit rounds (9 defects found, all fixed)</td></tr>
+    <tr><td>Deployment</td><td>Deployed on Arbitrum One, <b>paused</b>, empty allow-list, no collateral wired</td></tr>
+    <tr><td>Liquidity</td><td>Zero lenders, zero borrowers — this is what the anchor is for</td></tr>
+    <tr><td>External audit / legal opinion</td><td>Not yet</td></tr>
+    <tr><td>Index (valuation &amp; risk layer)</td><td>Live on Arbitrum One: 14 commodities, 2-of-3 signed oracle, risk states, daily snapshots</td></tr>
+  </table>
+  <h2 style="margin-top:6mm">What we ask HTX to confirm</h2>
+  <ul>
+    <li>Is “Tron = USDT funding side + XAUT-TRC20 collateral” the right first market?</li>
+    <li>Sizing and term for the anchor liquidity and the first-loss commitment</li>
+    <li>Whether HTX will co-fund the external audit or introduce a firm</li>
+  </ul>
+  <hr class="rule">
+  <p class="small">Planet · ppppp.space · github.com/everest-an/planet-stablecoin · contracts: CollateralRegistry 0x960b6c89…4580f · LendingPool 0x619e8fc8…1661e · PPIFeedAdapter 0x775d686c…e355 (Arbitrum One, paused). This document is a discussion draft; nothing here is an offer or a yield commitment.</p>
+  <div class="foot"><span>03 · red lines, status, next steps</span><span>05 / 05</span></div>
+</section>
+
+</body>
+</html>
