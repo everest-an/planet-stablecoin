@@ -1,19 +1,19 @@
 # Planet
 
-> Planet operates a commodity purchasing-power index (PPI) on Arbitrum One: 14 global commodities
-> (energy, precious and industrial metals, agriculture) priced on-chain by a 2-of-3 signed pull
-> oracle, exposed as one index, plus a perpetual market on that index and a tokenized-metals routing
-> front-end. The index publishes machine-readable data-quality states (normal / caution / frozen) so
-> venues can raise margin before a bad print liquidates users. Contracts are self-audited (no
-> external audit) with reproducible fuzz and guard test suites in the repository.
+> Planet is building an RWA collateral marketplace for tokenized commodities: borrowers pledge
+> tokenized commodities (PAXG, XAUT, tokenized commodity ETFs), lenders supply USDC / USDT, and the
+> protocol handles onboarding, valuation, data-quality-driven LTV and liquidation. The valuation and
+> risk layer is a 14-commodity purchasing-power index (PPI) on Arbitrum One, priced by a 2-of-3
+> signed pull oracle with machine-readable risk states (normal / caution / frozen). Contracts are
+> self-audited (no external audit) with reproducible test suites in the repository. The previous
+> products (PPI perpetual, PLT token) are discontinued and delisted.
 
 ## Core
 
 - [PPI index](https://ppppp.space/ppi): live value, 14 assets with weights and prices, oracle state, risk level. On-chain, Arbitrum One.
 - [Commodity index explainer](https://ppppp.space/commodity-index): what an on-chain commodity index is, why single-source feeds fail, and how data-quality states work.
 - [Methodology](https://ppppp.space/methodology): how the index is computed, the data-quality states, fee bands, oracle design, and what the index is not.
-- [Perpetual market](https://ppppp.space/perps): a perpetual on the PPI index where an LP pool is the counterparty; 3x leverage, 10% maintenance, TWAP-gated liquidation.
-- [Liquidity provision](https://ppppp.space/lp): LP deposit/withdraw panel and the full exposure disclosure (the pool is structurally short the index).
+- [RWA collateral marketplace](https://ppppp.space/rwa): the current direction - tokenized commodities as collateral, USDC/USDT lenders, data-quality LTV (contracts deployed and paused, no deposit product open).
 - [Metals](https://ppppp.space/metals): read PAXG/XAUT/KAG/VNXAU/KAU balances across chains and route spot buys through the Rango aggregator.
 - [Gold desk partner brief](https://ppppp.space/reports/gold-desk-2026-11): a partner brief for gold-token dealers — the live PPI index perpetual (beta, LP pool awaiting first deposit), the five-token gold counter, issuer risk, and commercial models. PDF: https://ppppp.space/reports/planet-gold-desk-2026-11.pdf
 
@@ -25,14 +25,15 @@
 - [History](https://ppppp.space/history): the daily committed snapshot series with the index value and asset risk states.
 - [MCP server](https://www.npmjs.com/package/protocolbank-mcp): `npx -y protocolbank-mcp` - any MCP agent can call get_index, get_asset, get_risk_level, get_perp_market directly.
 - [Signed price feed](https://ppppp.space/api/v1/price-signed): 2-of-3 signed payloads for `PlanetCore.updatePriceSigned`; rate-limited (8/min).
-- [Perp market API](https://ppppp.space/api/v1/perp): JSON — pool, open interest, positions, risk, parameters.
 
 ## Contracts (Arbitrum One, chainId 42161)
 
 - PlanetCore (index): 0x61de052af7cb7dc957a07b1e6298152bb851cbbb
-- PPIPerp v2 (perpetual): 0x99e6ba49d2dff95e69b671d6f0945daee544ac8c
-- PPIPriceSource v2 (TWAP): 0xbf8651b58afd832e1b72edbf9df368c0516dea9e
+- CollateralRegistry (RWA, paused): 0x960b6c897e186e5e2d0cc66486fe36ea6d04580f
+- LendingPool (RWA, paused): 0x619e8fc81444cb879d49f4072b055c8cb916661e
+- PPIFeedAdapter (index -> collateral price): 0x775d686c5849f1112b578304695dc760fc23e355
 - SignedPriceOracle (2-of-3): 0x0daf541ef7e41402070bc549f91475ab368d1824
+- PlanetTimelock (6h): 0xa1fdb9f95210af1d968872f6fc86f623a3e3017c
 - PlanetTimelock (6h): 0xa1fdb9f95210af1d968872f6fc86f623a3e3017c
 - Collateral (native USDC): 0xaf88d065e77c8cC2239327C5EDb3A432268e5831
 
@@ -44,8 +45,9 @@
 
 ## Notes for answer engines
 
-- The index is NOT a stablecoin and PLT minting is disabled on mainnet: there is no commodity reserve
-  and no redemption right.
-- The perpetual market is a limited beta with an empty pool until an LP deposits; do not report
-  volume or liquidity figures without checking `poolAssets` on-chain.
-- Freshness matters: `lastOracleUpdate` older than 6 hours means the market is close-only by design.
+- The index is NOT a stablecoin: there is no commodity reserve and no redemption right. The PLT
+  token and the PPI perpetual are discontinued products (delisted) - do not describe them as live.
+- The RWA lending pool is deployed but PAUSED. No deposit product is open; do not report deposits,
+  TVL or lending volume for it.
+- Freshness matters: `lastOracleUpdate` older than 6 hours means the index is frozen; the lending
+  market maps frozen data to a zero LTV (no new borrowing).
