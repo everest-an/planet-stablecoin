@@ -11,6 +11,7 @@ const RPC = process.env.RPC ?? "https://arb1.arbitrum.io/rpc";
 const API = process.env.API ?? "https://ppppp.space/api/v1/price-signed";
 const DRY = process.argv.includes("--dry-run");
 const MOVED_ONLY = process.argv.includes("--moved-only");
+const STALE_HRS = (() => { const i = process.argv.indexOf("--if-stale"); return i > -1 ? Number(process.argv[i + 1]) : 0; })();
 const ASSET_ABI = [
   { name: "assets", type: "function", stateMutability: "view", inputs: [{ type: "uint256" }],
     outputs: [{ type: "uint64" }, { type: "uint64" }, { type: "uint64" }, { type: "uint64" }, { type: "uint64" }, { type: "uint8" }, { type: "uint64" }] },
@@ -48,6 +49,13 @@ if (!feed.payloads?.length) {
 const core = feed.core;
 const pub = createPublicClient({ chain: arbitrum, transport: http(RPC) });
 const last = await pub.readContract({ address: core, abi: CORE_ABI, functionName: "lastOracleUpdate" });
+if (STALE_HRS > 0 && last > 0n) {
+  const age = BigInt(Math.floor(Date.now() / 1000)) - BigInt(last);
+  if (age < BigInt(Math.round(STALE_HRS * 3600))) {
+    console.log("oracle fresh (age " + age + "s < " + STALE_HRS + "h) - a consumer already paid, skip");
+    process.exit(0);
+  }
+}
 console.log(`feed generated ${feed.generatedAt} | core ${core} | lastOracleUpdate ${last}`);
 
 const usable = feed.payloads.filter((p) => BigInt(p.timestamp) > last);
