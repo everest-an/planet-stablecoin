@@ -10,6 +10,11 @@ import { arbitrum } from "viem/chains";
 const RPC = process.env.RPC ?? "https://arb1.arbitrum.io/rpc";
 const API = process.env.API ?? "https://ppppp.space/api/v1/price-signed";
 const DRY = process.argv.includes("--dry-run");
+const MOVED_ONLY = process.argv.includes("--moved-only");
+const ASSET_ABI = [
+  { name: "assets", type: "function", stateMutability: "view", inputs: [{ type: "uint256" }],
+    outputs: [{ type: "uint64" }, { type: "uint64" }, { type: "uint64" }, { type: "uint64" }, { type: "uint64" }, { type: "uint8" }, { type: "uint64" }] },
+];
 const CORE_ABI = [
   { name: "lastOracleUpdate", type: "function", stateMutability: "view", inputs: [], outputs: [{ type: "uint64" }] },
   {
@@ -47,13 +52,27 @@ console.log(`feed generated ${feed.generatedAt} | core ${core} | lastOracleUpdat
 
 const usable = feed.payloads.filter((p) => BigInt(p.timestamp) > last);
 console.log(`payloads: ${feed.payloads.length} | newer than on-chain: ${usable.length}`);
+let toSubmit = usable;
+if (MOVED_ONLY && usable.length) {
+  toSubmit = [];
+  for (const p of toSubmit) {
+    const a = await pub.readContract({ address: core, abi: ASSET_ABI, functionName: "assets", args: [BigInt(p.index)] });
+    const onChain = a[2]; // currentPrice
+    const signed = BigInt(p.price);
+    if (onChain === 0n) { toSubmit.push(p); continue; }
+    const diff = onChain > signed ? onChain - signed : signed - onChain;
+    if (diff * 10000n > onChain * 2n) toSubmit.push(p); // moved more than 2 bps
+  }
+  if (toSubmit.length === 0) toSubmit = [usable[0]]; // nothing moved: still refresh the global clock
+  console.log(`moved-only: ${toSubmit.length}/${usable.length} to submit`);
+}
 if (!usable.length) {
   console.log("nothing to submit — the on-chain value is already at or past this batch");
   process.exit(0);
 }
 
 if (DRY) {
-  console.log("dry run — would submit", usable.length, "updates");
+  console.log("dry run — would submit", toSubmit.length, "updates");
   process.exit(0);
 }
 
