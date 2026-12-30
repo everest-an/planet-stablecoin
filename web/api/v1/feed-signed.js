@@ -44,7 +44,11 @@ export default async function handler(req, res) {
     if (!a) return res.status(404).json({ error: { code: "unknown_asset", message: "assetId not in the PPI basket (0..13)" } });
 
     const price1e18 = BigInt(a.currentPrice) * 10n ** 12n; // PPI prices are 1e6 fixed; the adapter uses 1e18
-    const quality = Number(a.riskState ?? 0);
+    // quality = worst of (global staleness, this asset's riskState) - same rule the index computes:
+    // >6h or any frozen asset => 2 (frozen); >30min or caution => 1; else 0.
+    const age = Number(j.oracleAgeSeconds ?? 0);
+    const rs = Number(a.riskState ?? 0);
+    const quality = age > 6 * 3600 || rs >= 2 ? 2 : age > 30 * 60 || rs === 1 ? 1 : 0;
     const timestamp = BigInt(Math.floor(Date.now() / 1000) + 60); // slight lead; adapter rejects >5min ahead
 
     const digest = keccak256(
