@@ -3,27 +3,27 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Planet — on-chain commodity purchasing-power index</title>
+    <title>Planet — the collateral layer for tokenized commodities</title>
     <meta
       name="description"
-      content="See every tokenised ounce you hold — gold (PAXG, XAUT) and silver (KAG) on Ethereum mainnet — in one place, and buy more in one click. Planet also builds an on-chain commodity purchasing-power index (PoC)."
+      content="Planet is building an RWA collateral marketplace for tokenized commodities: borrowers pledge PAXG / XAUT, lenders supply USDC / USDT, and the protocol prices collateral by the quality of its data. Contracts are self-audited; no deposit product is open."
     />
     <link rel="canonical" href="https://ppppp.space/" />
     <meta name="theme-color" content="#0f0f0f" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Planet" />
     <meta property="og:url" content="https://ppppp.space/" />
-    <meta property="og:title" content="Planet — on-chain commodity purchasing-power index (Arbitrum)" />
+    <meta property="og:title" content="Planet — the collateral layer for tokenized commodities" />
     <meta
       property="og:description"
-      content="A basket of 14 global commodities priced on-chain, expressed as one index (PPI) and the PLT token. The index is live on Arbitrum One (index-only); mint/redeem runs on the Arbitrum Sepolia proof of concept. No commodity reserve, not a stablecoin."
+      content="Borrowers pledge tokenized commodities (PAXG, XAUT), lenders supply USDC / USDT, and the protocol prices collateral by the quality of its data — normal / caution / frozen. The 14-commodity PPI index is live on Arbitrum One. Not a stablecoin; not externally audited."
     />
     <meta property="og:image" content="https://ppppp.space/icon.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Planet — on-chain commodity purchasing-power index (Arbitrum)" />
+    <meta name="twitter:title" content="Planet — the collateral layer for tokenized commodities" />
     <meta
       name="twitter:description"
-      content="14 commodities, one on-chain index — live on Arbitrum One, index-only. Mint/redeem runs on the Sepolia proof of concept. Not a stablecoin."
+      content="Tokenized commodities as collateral, priced by data quality. PPI index live on Arbitrum One; the lending market is deployed and paused."
     />
     <meta name="twitter:image" content="https://ppppp.space/icon.png" />
     <script type="application/ld+json">
@@ -36,7 +36,7 @@
             "name": "Planet",
             "url": "https://ppppp.space/",
             "logo": "https://ppppp.space/icon.png",
-            "description": "Planet builds an on-chain commodity purchasing-power index (PPI), live on Arbitrum One. Index-only: minting is disabled. Not a stablecoin."
+            "description": "Planet is building an RWA collateral marketplace for tokenized commodities: borrowers pledge tokenized commodities, lenders supply stablecoins, and the protocol prices collateral by the quality of its data. The 14-commodity PPI index is live on Arbitrum One. Not a stablecoin; not externally audited."
           },
           {
             "@type": "WebSite",
@@ -50,7 +50,7 @@
             "@type": "WebPage",
             "url": "https://ppppp.space/",
             "isPartOf": { "@id": "https://ppppp.space/#site" },
-            "about": "On-chain commodity purchasing-power index (PPI) on Arbitrum One"
+            "about": "RWA collateral marketplace for tokenized commodities"
           }
         ]
       }
@@ -65,50 +65,38 @@
     <link rel="apple-touch-icon" href="/icon.png" />
     <link rel="stylesheet" href="/styles.css" />
     <meta name="google-site-verification" content="-0vVNyiB2h1DUq0BSqit2AOsAA6YYp5U0yuRgF-z0bw" />
-</head>
+  </head>
   <body>
     <header class="topbar">
       <a class="wordmark" href="/">Planet</a>
       <nav class="nav">
         <a href="/rwa">direction</a>
         <a href="#how">how it works</a>
-        <a href="#start">how to use</a>
         <a href="#trust">trust</a>
         <a href="#compare">compare</a>
-        
-        <a href="/metals">metals</a>
         <a href="/ppi">index</a>
-        <a href="/operators">operators</a>
+        <a href="/metals">metals</a>
         <a href="/docs">docs</a>
-        <a href="/faq">faq</a>
         <a href="/whitepaper.html">whitepaper</a>
-        
-<a class="btn" href="https://ppppp.space/app">open app</a>
       </nav>
     </header>
 
     <main>
       <!-- HERO -->
       <section class="hero">
-        <p class="notice">[ live on mainnet — real money, real metal · read-only · we never hold your tokens ]</p>
-        <p class="eyebrow">[ tokenised gold &amp; silver · Ethereum mainnet ]</p>
+        <p class="notice">[ pre-launch · contracts deployed and paused · no deposit product is open ]</p>
+        <p class="eyebrow">[ RWA collateral · tokenized commodities ]</p>
         <h1>The collateral layer for tokenized commodities.</h1>
-      <p class="lead">Issuers bring real assets. Planet does the valuation, the collateral risk and the matching. Lenders supply USDC; borrowers pledge tokenized commodity assets.</p>
+        <p class="lead">Issuers bring real assets. Planet does the valuation, the collateral risk and the matching. Lenders supply USDC / USDT; borrowers pledge tokenized commodity assets.</p>
         <p class="lede">
-          Planet reads PAXG, XAUT and KAG straight from Ethereum mainnet — your gold and silver in
-          exact ounces, each with its issuer and its warnings attached. No custody, no sign-up;
-          balances are read from the chain, and buying routes through Rango from any chain.
+          Borrowers pledge PAXG, XAUT and later commodity-ETF shares to borrow stablecoins. Lenders provide the
+          liquidity and earn the interest. Planet prices every collateral by the <b>quality of its data</b> —
+          normal, caution, frozen — using a 14-commodity index that is live on Arbitrum One.
         </p>
         <div class="hero-cta">
-          <a class="btn solid" href="/metals">View holdings</a>
+          <a class="btn solid" href="/rwa">Read the direction</a>
           <a class="btn" href="/whitepaper.html">Read the whitepaper</a>
         </div>
-        <p class="note" style="max-width:720px;margin:14px auto 0">
-          Live settlement example: 5 USDC on Arbitrum routed to 0.00161 oz of PAXG on Ethereum.
-          (tx <a href="https://etherscan.io/tx/0xeb3e271f8d709cfe8a219685bc18a88e58df770a54a78422eafe0efa1c391d29">0xeb3e271f…1d29</a>),
-          read back by the same page. On top of it sits the commodity index — <b>live on Arbitrum One</b>,
-          with verified contracts and a public rulebook: <a href="/ppi">/ppi</a>.
-        </p>
         <div class="ticker">
           <span class="tk">[ index ]</span>
           <span class="tk-label">PPI</span>
@@ -117,178 +105,158 @@
         </div>
       </section>
 
-      <!-- THE INDEX, SECOND -->
+      <!-- WHAT PLANET IS -->
       <section class="split" id="what" style="margin-top:48px">
-        <div class="sec-head" style="width:100%"><span class="num">[ research ]</span><span class="lbl">what Planet is building on top: a commodity purchasing-power index</span><span class="end">¬</span></div>
+        <div class="sec-head" style="width:100%"><span class="num">[ 01 ]</span><span class="lbl">what Planet is building</span></div>
         <div class="col" style="margin-top:12px">
           <ul class="marks yes">
-            <li>An on-chain <b>commodity purchasing-power index</b> expressed as the PLT token.</li>
-            <li>A <b>synthetic index token</b> (ERC-20) — PLT on <b>Arbitrum One</b> (index-only), and on <b>Arbitrum Sepolia</b> with mint / burn / redemption accounting.</li>
-            <li>Prices sourced by an <b>off-chain relayer</b> from up to <b>four independent channels</b> (Yahoo primary + confirmations), pushed by an authorised relayer; the <b>SignedPriceOracle</b> M-of-N path is live on Arbitrum One (<b>2-of-3</b>).</li>
-            <li>Governed by an <b>owner + timelock</b> (Propose → delay → Execute), multisig-ready.</li>
+            <li><b>A collateral lending market</b> for tokenized commodities: borrowers pledge PAXG / XAUT, lenders supply USDC / USDT.</li>
+            <li><b>Data-quality pricing</b> — the same collateral gets a lower LTV when its price feed degrades (caution) and zero new borrowing when the feed is frozen.</li>
+            <li><b>A 14-commodity PPI index</b> on Arbitrum One — 2-of-3 signed pull oracle, risk states per asset, live on-chain — used as the valuation and risk layer.</li>
+            <li><b>A risk reserve</b> — a first-loss buffer funded by a share of fees and by an anchor partner; bad debt hits the reserve first, lenders only the remainder.</li>
+            <li><b>Term loans</b> (planned) — fixed-term, fixed-rate lending for anchor capital, matching the maturity of the loan.</li>
           </ul>
         </div>
         <div class="col" style="margin-top:12px">
           <ul class="marks no">
-            <li><b>Not a fully-collateralised stablecoin.</b> Mints are collateralised by test USDC, but there is no real commodity reserve.</li>
-            <li><b>Not pegged 1:1</b> to a basket — PLT is an index, its market price may diverge.</li>
-            <li><b>Not externally audited.</b> Self-audited with reproducible test suites; the perpetual market holds real USDC and should be treated as beta software.</li>
-            <li><b>Not a DEX.</b> Planet builds no AMM; trading happens on external venues.</li>
+            <li><b>Not a stablecoin, not a token issuer.</b> We do not issue our own asset or accept our own token as collateral.</li>
+            <li><b>Not an issuer or custodian.</b> The asset is issued by its issuer and held by its custodian; we only onboard, value and lend against it.</li>
+            <li><b>Not a perp, not a DEX.</b> The previous perpetual market and the PLT token are discontinued and delisted.</li>
+            <li><b>Not externally audited.</b> Three rounds of self-review, 56 assertions and a 600-step invariant fuzz — no third-party audit yet.</li>
+            <li><b>Not open yet.</b> The pool is paused, the allow-list is empty and no collateral is listed.</li>
           </ul>
         </div>
       </section>
 
       <!-- HOW IT WORKS -->
       <section id="how">
-        <div class="sec-head"><span class="num">[ 03 ]</span><span class="lbl">how it works</span><span class="end">¬</span></div>
+        <div class="sec-head"><span class="num">[ 02 ]</span><span class="lbl">how it works</span></div>
         <ol class="steps">
           <li>
             <span class="step-n">01</span>
             <div>
-              <h3>Basket</h3>
-              <p>Owner configures a weighted basket (e.g. WTI 40% · Gold 35% · Copper 25%) and locks base prices on-chain.</p>
+              <h3>Collateral</h3>
+              <p>A tokenized commodity is whitelisted in the registry with its own LTV (normal), a lower LTV (caution) and a liquidation threshold. Unregistered tokens cannot be pledged.</p>
             </div>
           </li>
           <li>
             <span class="step-n">02</span>
             <div>
-              <h3>Multi-source oracle</h3>
-              <p>A relayer reads up to four channels: Yahoo is the primary, Sina/Tencent/Eastmoney are confirmations within 0.5% (not a median). With no confirmation the reading is marked caution.</p>
+              <h3>Price and data quality</h3>
+              <p>The PPI index runs on Arbitrum One with a 2-of-3 signed pull oracle. Its per-asset risk state — normal, caution, frozen — is published with the price. Any consumer can submit a fresh signed payload and pay the gas.</p>
             </div>
           </li>
           <li>
             <span class="step-n">03</span>
             <div>
-              <h3>On-chain PPI</h3>
-              <p>PlanetCore checks the timestamp, weights and jump guard, then recomputes the PPI from the live basket. The signed M-of-N path is available through <code>SignedPriceOracle</code>; the live path is an authorised relayer.</p>
+              <h3>Borrow and lend</h3>
+              <p>Lenders deposit USDC / USDT into the pool. Borrowers pledge collateral and borrow up to the effective LTV. The interest rate is driven by utilisation; a per-asset cap and a global debt ceiling bound exposure.</p>
             </div>
           </li>
           <li>
             <span class="step-n">04</span>
             <div>
-              <h3>Mint / burn</h3>
-              <p>Deposit to mint PLT at the current PPI (fee split 30/50/20, +10% risk fund). Burns are executed by the core against the PLT token, so token supply and core accounting stay in step.</p>
+              <h3>Liquidation and reserve</h3>
+              <p>When debt exceeds the liquidation threshold anyone can liquidate. While a price feed is frozen only deeply underwater positions may be closed. Any shortfall hits the risk reserve first; only the remainder is shared by lenders.</p>
             </div>
           </li>
         </ol>
       </section>
 
-      <!-- PROTOCOL -->
+      <!-- PROTOCOL PROPS -->
       <section id="protocol">
-        <div class="sec-head"><span class="num">[ 04 ]</span><span class="lbl">protocol</span><span class="end">¬</span></div>
+        <div class="sec-head"><span class="num">[ 03 ]</span><span class="lbl">protocol</span></div>
         <div class="props">
-          <div class="prop"><span class="pk">oracle</span><span class="pv">multi-source · M-of-N</span></div>
-          <div class="prop"><span class="pk">governance</span><span class="pv">owner + timelock</span></div>
-          <div class="prop"><span class="pk">token</span><span class="pv">ERC-20 (PLT)</span></div>
-          <div class="prop"><span class="pk">guards</span><span class="pv">price-jump · staleness · freeze</span></div>
-          <div class="prop"><span class="pk">fees</span><span class="pv">45 / 30 / 25 split</span></div>
-          <div class="prop"><span class="pk">tests</span><span class="pv">108 · 90% coverage</span></div>
+          <div class="prop"><span class="pk">borrow asset</span><span class="pv">USDC · USDT</span></div>
+          <div class="prop"><span class="pk">collateral</span><span class="pv">PAXG · XAUT → commodity ETFs</span></div>
+          <div class="prop"><span class="pk">oracle</span><span class="pv">2-of-3 signed · pull</span></div>
+          <div class="prop"><span class="pk">rates</span><span class="pv">utilisation-driven · capped</span></div>
+          <div class="prop"><span class="pk">guards</span><span class="pv">LTV by risk state · freeze guard · caps</span></div>
+          <div class="prop"><span class="pk">testing</span><span class="pv">56 assertions · 600-step fuzz</span></div>
         </div>
       </section>
 
       <!-- STATUS -->
       <section id="status">
-        <div class="sec-head"><span class="num">[ 05 ]</span><span class="lbl">status</span><span class="end">¬</span></div>
+        <div class="sec-head"><span class="num">[ 04 ]</span><span class="lbl">status</span></div>
         <table class="status-table">
           <tbody>
-            <tr><td>network</td><td>Arbitrum One (live index + perp) · Ethereum Sepolia (demo)</td></tr>
-            <tr><td>contracts</td><td>PlanetCore · PLT token · Timelock</td></tr>
-            <tr><td>phase</td><td>Phase 1 PoC — synthetic index token</td></tr>
-            <tr><td>audit</td><td>not yet — self-audited only</td></tr>
-            <tr><td>1:1 reserve</td><td>future — requires RWA custody + compliance</td></tr>
+            <tr><td>index</td><td>PPI — 14 commodities, live on Arbitrum One (2-of-3, risk states)</td></tr>
+            <tr><td>lending market</td><td>contracts deployed on Arbitrum One · <b>paused</b> · no collateral listed</td></tr>
+            <tr><td>liquidity</td><td>no lenders, no borrowers yet</td></tr>
+            <tr><td>audit</td><td>self-audited (3 rounds, 9 defects fixed) · <b>no external audit</b></td></tr>
+            <tr><td>next</td><td>external audit · collateral on Ethereum mainnet (or Tron) · anchor liquidity</td></tr>
           </tbody>
         </table>
         <p class="disclaimer">
-          This is a technical PoC. Nothing here is investment advice. Commodity prices are volatile; an
-          early-stage index token may diverge materially from its theoretical PPI.
+          Pre-launch. Nothing here is investment advice or a promise of yield. The index is not a stablecoin
+          and carries no redemption right. No deposit product is open; contracts are not externally audited.
         </p>
-      </section>
-      <!-- HOW TO USE -->
-      <section id="start">
-        <div class="sec-head"><span class="num">[ 06 ]</span><span class="lbl">how to use</span><span class="end">¬</span></div>
-        <ol class="steps">
-          <li>
-            <span class="step-n">01</span>
-            <div><h3>Get a wallet</h3><p>Reading needs no wallet. To transact, install an EVM wallet (e.g. MetaMask or Rabby) and keep your recovery phrase safe.</p></div>
-          </li>
-          <li>
-            <span class="step-n">02</span>
-            <div><h3>Get testnet ETH</h3><p>Mint/redeem runs on <b>Arbitrum Sepolia</b> — get free test ETH from a faucet (e.g. <code>faucet.arbitrum.io</code>). Reading the index needs no wallet and no gas.</p></div>
-          </li>
-          <li>
-            <span class="step-n">03</span>
-            <div><h3>Open the app</h3><p>Open the  — it renders straight from the contract and needs no wallet. Planet never sees your keys.</p></div>
-          </li>
-          <li>
-            <span class="step-n">04</span>
-            <div><h3>Mint / burn</h3><p>Open  to mint or redeem against the Arbitrum contracts. Minting pulls test USDC from your wallet (<code>transferFrom</code>) at the on-chain index; redeeming pays it back out of the reserve.</p></div>
-          </li>
-        </ol>
       </section>
 
       <!-- TRUST -->
       <section id="trust">
-        <div class="sec-head"><span class="num">[ 07 ]</span><span class="lbl">trust &amp; safety</span><span class="end">¬</span></div>
+        <div class="sec-head"><span class="num">[ 05 ]</span><span class="lbl">trust &amp; safety</span></div>
         <ul class="marks yes">
           <li><b>Non-custodial</b> — the app never holds keys; you sign in your own wallet, so the site cannot move funds.</li>
-          <li><b>Verifiable on-chain</b> — every price update is written on-chain by the authorised relayer and the index is computed on-chain, so the number on screen is recomputable from the contract.</li>
-          <li><b>Fail-safe oracle</b> — four independent price channels (Yahoo, Sina, Tencent, Eastmoney) with a confirmation rule, staleness and price-jump guards, and a caution flag when a reading cannot be confirmed.</li>
-          <li><b>Governance</b> — owner actions can be migrated to a multisig and gated by a timelock (Propose → delay → Execute).</li>
-          <li><b>Honest limits</b> — <b>not audited yet</b>; on Arbitrum One the relayer path is disabled and the signed oracle is 2-of-3 with threshold 2; Phase 1 holds no real reserve (see “what it is not”).</li>
+          <li><b>Verifiable on-chain</b> — every price update, LTV change and liquidation is an on-chain event; the index is computed by the contract and can be read directly.</li>
+          <li><b>Data-quality oracle</b> — 2-of-3 signed payloads, EIP-2 and replay checks, a 6-hour freshness gate, price-jump guards and freeze protection on liquidation.</li>
+          <li><b>Accounting first</b> — the pool keeps <code>balance + debt = lender assets</code> at every step, checked by a 600-step random fuzz.</li>
+          <li><b>Honest limits</b> — not audited yet; the pool is paused; the previous perp and PLT products are discontinued.</li>
         </ul>
       </section>
 
       <!-- CONTRACTS -->
       <section id="contracts">
-        <div class="sec-head"><span class="num">[ 08 ]</span><span class="lbl">contracts · the deployment this page reads (Arbitrum One)</span><span class="end">¬</span></div>
+        <div class="sec-head"><span class="num">[ 06 ]</span><span class="lbl">contracts · Arbitrum One</span></div>
         <table class="status-table doc-table">
           <tbody>
-<tr><td>PlanetCore</td><td><code>0x61de052af7cb7dc957a07b1e6298152bb851cbbb</code></td></tr>
-<tr><td>PLT token</td><td><code>0xee270802969f0689e3085331d47679bdc5bf4512</code></td></tr>
-            <tr><td>Timelock (6h)</td><td><code>0xa1fdb9f95210af1d968872f6fc86f623a3e3017c</code></td></tr>
+            <tr><td>PlanetCore (PPI index)</td><td><code>0x61de052af7cb7dc957a07b1e6298152bb851cbbb</code></td></tr>
+            <tr><td>CollateralRegistry (paused)</td><td><code>0x960b6c897e186e5e2d0cc66486fe36ea6d04580f</code></td></tr>
+            <tr><td>LendingPool (paused)</td><td><code>0x619e8fc81444cb879d49f4072b055c8cb916661e</code></td></tr>
+            <tr><td>PPIFeedAdapter</td><td><code>0x775d686c5849f1112b578304695dc760fc23e355</code></td></tr>
             <tr><td>SignedPriceOracle (2-of-3)</td><td><code>0x0daf541ef7e41402070bc549f91475ab368d1824</code></td></tr>
+            <tr><td>Timelock (6h)</td><td><code>0xa1fdb9f95210af1d968872f6fc86f623a3e3017c</code></td></tr>
           </tbody>
         </table>
-        <p class="disclaimer">Verify these on arbiscan.io. The Sepolia proof of concept (<code>0xCEcad784…51F946</code>) is still deployed and is what <code>/api/v1/status</code> reads if EVM_CORE points at it; the numbers above come from Arbitrum One.</p>
+        <p class="disclaimer">Verify on arbiscan.io. The deployed RWA contracts predate the latest audit fixes and will be redeployed after external audit. The old perp and PLT contracts remain on-chain but are delisted.</p>
       </section>
 
       <!-- HOW WE COMPARE -->
       <section id="compare">
-        <div class="sec-head"><span class="num">[ 09 ]</span><span class="lbl">how we compare · similar token designs</span><span class="end">¬</span></div>
+        <div class="sec-head"><span class="num">[ 07 ]</span><span class="lbl">how we compare</span></div>
         <p class="lede">
-          Planet sits between <b>asset-backed</b> tokens (PAXG/XAUT), <b>basket</b> protocols (Reserve),
-          <b>purchasing-power</b> tokens (Frax FPI) and <b>elastic-supply</b> designs (Ampleforth).
-          We kept the parts that are structurally safe and deferred the parts that need custody / licences.
+          Planet sits between generalist RWA lending markets (Aave Horizon, Morpho) and the closed, bank-led market
+          for gold-backed credit. The difference is not the pool — it is what the pool knows about its collateral.
         </p>
         <table class="status-table doc-table">
           <thead>
-            <tr><th>project</th><th>unit</th><th>backing</th><th>how the basket / peg is updated</th></tr>
+            <tr><th>approach</th><th>collateral</th><th>how risk is priced</th></tr>
           </thead>
           <tbody>
-            <tr><td>Planet (this)</td><td>PLT index token</td><td>none — PoC</td><td>governance add / re-weight; base prices immutable; quarterly cadence</td></tr>
-            <tr><td>Frax FPI</td><td>CPI purchasing power</td><td>100% CR (AMOs)</td><td>monthly CPI oracle ratchets the redemption price; TWAMM tops up the CR</td></tr>
-            <tr><td>Reserve RToken</td><td>collateral basket</td><td>on-chain collateral</td><td>governance sets target weights; Dutch-auction rebalancing; backup baskets</td></tr>
-            <tr><td>Ampleforth AMPL</td><td>CPI unit of account</td><td>none</td><td>rebases supply (not price); FORTH governance</td></tr>
-            <tr><td>PAXG / XAUT</td><td>1 oz gold</td><td>custody + attestation</td><td>single asset — no weighting</td></tr>
+            <tr><td><b>Planet</b></td><td>tokenized commodities (PAXG, XAUT, later ETFs)</td><td>LTV by data quality: normal / caution / frozen states published with the price</td></tr>
+            <tr><td>Aave Horizon</td><td>institutional RWA funds and treasuries</td><td>static risk parameters set by governance</td></tr>
+            <tr><td>Morpho</td><td>curated RWA and crypto collateral</td><td>per-market parameters set by curators</td></tr>
+            <tr><td>CeFi gold-backed credit</td><td>physical gold</td><td>bank underwriting, off-chain</td></tr>
+            <tr><td>Tokenized gold issuers</td><td>1 oz gold per token</td><td>issuer custody and attestation; no lending</td></tr>
           </tbody>
         </table>
-        <p class="disclaimer">Reflects public documentation at build time — verify independently. The index is index-only on Arbitrum One; not an investment.</p>
+        <p class="disclaimer">Based on public documentation at the time of writing — verify independently. Planet does not hold or issue assets.</p>
       </section>
     </main>
 
     <footer class="foot">
       <div class="foot-row">
         <span class="wordmark">Planet</span>
-        <span class="ver">[ Arbitrum One · index-only ]</span>
+        <span class="ver">[ Arbitrum One · RWA collateral ]</span>
       </div>
       <nav class="foot-nav">
-        <a href="https://ppppp.space/app">open app</a>
-        
+        <a href="/rwa">direction</a>
+        <a href="/ppi">index</a>
+        <a href="/metals">metals</a>
         <a href="/docs">docs</a>
         <a href="/methodology">methodology</a>
-        <a href="/faq">faq</a>
         <a href="/whitepaper.html">whitepaper</a>
-        <a href="/api/v1/status">api</a>
       </nav>
     </footer>
 
