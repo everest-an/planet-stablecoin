@@ -48,8 +48,10 @@ contract PPIFeedAdapter is IPriceFeed {
     function riskLevel() public view returns (uint8) {
         uint64 last = core.lastOracleUpdate();
         if (last == 0) return 2;
-        if (last >= block.timestamp) return 0;
-        uint64 age = uint64(block.timestamp) - last;
+        // A future timestamp (signers publish now + 120s) is age zero - but the per-asset states
+        // must still be checked. Returning early here reported "normal" for two minutes after every
+        // push even when an asset was frozen (deepseek audit finding D1).
+        uint64 age = last >= block.timestamp ? 0 : uint64(block.timestamp) - last;
         if (age > MAX_AGE) return 2;
         uint8 worst = age > CAUTION_AGE ? uint8(1) : uint8(0);
         uint256 n = core.assetCount();

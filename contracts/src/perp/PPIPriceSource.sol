@@ -102,10 +102,10 @@ contract PPIPriceSource is IPerpPrice {
         uint64 last = core.lastOracleUpdate();
         if (last == 0) return 2;
         // The signer publishes timestamps slightly ahead of the chain clock (now + 120). A plain
-        // subtraction would underflow and revert for those two minutes, bricking open() and
-        // liquidate() right after every push. Treat a future timestamp as age zero.
-        if (last >= block.timestamp) return 0;
-        uint64 age = uint64(block.timestamp) - last;
+        // subtraction would underflow and revert for those two minutes. Treat a future timestamp as
+        // age zero - but still check the per-asset states below (deepseek audit finding D1: an early
+        // return here reported "normal" right after every push even when an asset was frozen).
+        uint64 age = last >= block.timestamp ? 0 : uint64(block.timestamp) - last;
         if (age > MAX_ORACLE_AGE) return 2;
 
         uint8 worst = age > CAUTION_AGE ? uint8(1) : uint8(0);

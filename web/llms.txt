@@ -41,6 +41,7 @@
 ## Verification
 
 - [Whitepaper](https://ppppp.space/whitepaper): mechanisms, mathematics, worked examples.
+- Audit: docs/audit/deepseek-audit-2026-12.md (DeepSeek model security review, Dec 2026: one finding fixed) - not a third-party audit.
 - Repository: https://github.com/everest-an/planet-stablecoin — contracts, tests, audit documents
   (smart-contract attack matrix, network security audit, self-audit). Not externally audited.
 
