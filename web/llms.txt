@@ -40,6 +40,7 @@
 
 ## Verification
 
+- [Security & audit](https://ppppp.space/audit): DeepSeek model review (Dec 2026), three self-audit rounds, network audit, test inventory - not a third-party audit.
 - [Whitepaper](https://ppppp.space/whitepaper): mechanisms, mathematics, worked examples.
 - Audit: docs/audit/deepseek-audit-2026-12.md (DeepSeek model security review, Dec 2026: one finding fixed) - not a third-party audit.
 - Repository: https://github.com/everest-an/planet-stablecoin — contracts, tests, audit documents

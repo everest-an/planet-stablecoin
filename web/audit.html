@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Security &amp; audit — Planet</title>
+    <meta name="description" content="Planet security record: the DeepSeek model security review (Dec 2026) of the RWA contracts, three rounds of self-audit, the network security audit, and the reproducible test suite. Not a third-party audit." />
+    <link rel="canonical" href="https://ppppp.space/audit" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="wordmark" href="/">Planet</a>
+      <nav class="nav">
+        <a href="/rwa">direction</a>
+        <a href="/ppi">index</a>
+        <a href="/methodology">methodology</a>
+        <a href="/audit">audit</a>
+      </nav>
+    </header>
+
+    <main class="wrap">
+      <p class="k">[ security · audit record · 2026-12 ]</p>
+      <h1>Security and audit</h1>
+      <p class="lead">Every review below is public in the repository. None of it is a third-party audit — the contracts are self-audited and model-reviewed; an external audit is a precondition for real money.</p>
+
+      <h2>DeepSeek model security review — 2026-12-31</h2>
+      <p>
+        A fresh, line-by-line review of the RWA contracts (CollateralRegistry, LendingPool, PPIFeedAdapter,
+        SignedFeedAdapter, RiskReserve) by the DeepSeek model, not reusing the earlier self-audit conclusions.
+        One new finding, fixed; two low-severity notes.
+      </p>
+      <table>
+        <thead><tr><th>id</th><th>severity</th><th>finding</th><th>status</th></tr></thead>
+        <tbody>
+          <tr><td>D1</td><td><b>medium</b></td><td>riskLevel() returned 0 early for a future oracle timestamp (signers publish now+120s), skipping the per-asset risk-state loop — a frozen asset was reported normal for ~2 min after each push</td><td>fixed in PPIFeedAdapter and PPIPriceSource; compiled</td></tr>
+          <tr><td>D2</td><td>low</td><td>borrow share rounding can leave &lt;1e-6 USDC of totalDebt dust</td><td>recorded</td></tr>
+          <tr><td>D3</td><td>low</td><td>a disabled / frozen dust collateral forces the frozen liquidation guard</td><td>recorded</td></tr>
+        </tbody>
+      </table>
+      <p class="k">full report: <a href="https://github.com/everest-an/planet-stablecoin/blob/main/docs/audit/deepseek-audit-2026-12.md">docs/audit/deepseek-audit-2026-12.md</a></p>
+
+      <h2>Self-audit — three rounds, 2026-11</h2>
+      <table>
+        <thead><tr><th>round</th><th>findings</th><th>status</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>A1 bad-debt liquidation reverts (critical) · A2 liquidation ignores data quality · A3 no reentrancy lock</td><td>fixed</td></tr>
+          <tr><td>2</td><td>B1 zero-price / delisted asset makes valuation revert (critical) · B2 any token could be pledged · B3 dust debt · B4 no exposure caps</td><td>fixed</td></tr>
+          <tr><td>3</td><td>C1 health check used un-accrued debt · C2 far-future timestamp accepted</td><td>fixed</td></tr>
+        </tbody>
+      </table>
+      <p class="k">report: <a href="https://github.com/everest-an/planet-stablecoin/blob/main/docs/audit/rwa-self-audit-2026-11.md">docs/audit/rwa-self-audit-2026-11.md</a></p>
+
+      <h2>Network &amp; infrastructure — 2026-10-31</h2>
+      <p>CI/CD triggers, API surface, key topology, supply chain. Rate limiting added and verified; the two open items are the plaintext key file on the operator machine (N2) and signer-key co-location (N3).</p>
+      <p class="k">report: <a href="https://github.com/everest-an/planet-stablecoin/blob/main/docs/network-security-audit-2026-10-31.md">docs/network-security-audit-2026-10-31.md</a></p>
+
+      <h2>Tests (reproducible)</h2>
+      <p class="mono">
+        rwa-test 17 · signed-feed 7 · signing-path 3 · rwa-audit 15 · rwa-reserve 7 · canary 7<br />
+        rwa-fuzz: 600 random steps (3 seeds), accounting identity checked after every step
+      </p>
+
+      <h2>What is not done</h2>
+      <ul>
+        <li><b>No third-party audit.</b> A model review and self-audit are not an audit opinion.</li>
+        <li><b>No legal opinion</b> yet (lending licence / securities boundary).</li>
+        <li>The deployed RWA contracts on Arbitrum One predate the latest fixes and will be redeployed after external audit.</li>
+        <li>The pool is paused; no deposit product is open.</li>
+      </ul>
+    </main>
+    <footer class="foot">
+      <div class="foot-row"><span class="wordmark">Planet</span><span class="ver">[ security &amp; audit ]</span></div>
+    </footer>
+  </body>
+</html>
