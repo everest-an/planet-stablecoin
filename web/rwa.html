@@ -55,7 +55,7 @@
   </div>
   <p class="k" id="log">read-only until governance unpauses the pool and lists a collateral</p>
 </div>
-<div class="box" style="max-width:640px;margin-top:14px">
+<div class="box" id="refresh" style="max-width:640px;margin-top:14px">
   <p style="margin:0 0 8px"><b>Stale index? Push it yourself.</b> <span class="k">anyone can · you pay the gas</span></p>
   <p class="k" style="margin:0 0 8px">The lending risk layer reads the PPI on-chain. Prices are signed by the 2-of-3 oracle and anyone can submit them through <code>PlanetCore.updatePriceSigned</code>. If nobody pays, the on-chain index goes stale after 6 hours, the data-quality flag turns to frozen and new borrowing stops. This pulls the latest signed batch from <code>/api/v1/price-signed</code> and submits it in one transaction (Multicall3, ≈2.1M gas on Arbitrum One). No permission, no custody, no fee to Planet.</p>
   <p class="k" id="oracle">reading oracle…</p>

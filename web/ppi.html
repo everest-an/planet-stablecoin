@@ -93,7 +93,8 @@
       <div class="grid" id="oracle"></div>
       <p class="k" style="margin-top:12px">
         Pull model: prices are signed off-chain for free. A consumer submits them in its own
-        transaction and pays that gas. Feed: <code>/api/v1/price-signed</code>
+        transaction and pays that gas. Feed: <code>/api/v1/price-signed</code> ·
+        <a href="/rwa#refresh">one-click push from the browser</a>
       </p>
 
       <div class="warn">
@@ -127,11 +128,11 @@
             stale.innerHTML =
               "<b>This index is frozen.</b> The price is " + Math.round(age / 3600) + "h old, past the 6h gate: " +
               "any market settling against it would be close-only. Publishing is free; submitting costs gas, so " +
-              "nothing refreshes it unless a consumer does.";
+              'nothing refreshes it unless a consumer does. <a href="/rwa#refresh">Push the signed batch yourself (you pay the gas) →</a>';
           } else if (age > 1800) {
-            stale.textContent =
+            stale.innerHTML =
               "Stale by " + Math.round(age / 60) + " minutes: past the 30-minute caution window, so a market would " +
-              "require more margin.";
+              'require more margin. <a href="/rwa#refresh">Push the signed batch yourself →</a>';
           }
 
           document.getElementById("rows").innerHTML = d.assets
