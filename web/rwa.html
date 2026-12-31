@@ -55,15 +55,28 @@
   </div>
   <p class="k" id="log">read-only until governance unpauses the pool and lists a collateral</p>
 </div>
+<div class="box" style="max-width:640px;margin-top:14px">
+  <p style="margin:0 0 8px"><b>Stale index? Push it yourself.</b> <span class="k">anyone can · you pay the gas</span></p>
+  <p class="k" style="margin:0 0 8px">The lending risk layer reads the PPI on-chain. Prices are signed by the 2-of-3 oracle and anyone can submit them through <code>PlanetCore.updatePriceSigned</code>. If nobody pays, the on-chain index goes stale after 6 hours, the data-quality flag turns to frozen and new borrowing stops. This pulls the latest signed batch from <code>/api/v1/price-signed</code> and submits it in one transaction (Multicall3, ≈2.1M gas on Arbitrum One). No permission, no custody, no fee to Planet.</p>
+  <p class="k" id="oracle">reading oracle…</p>
+  <div class="row" style="display:flex;gap:8px;margin:8px 0;flex-wrap:wrap">
+    <button id="rfetch">fetch latest signed prices</button>
+    <button id="rsubmit" class="ghost" disabled>submit batch — I pay gas</button>
+  </div>
+  <p class="k" id="rlog">preview works without a wallet; submitting needs a wallet on Arbitrum One</p>
+</div>
 <p class="k">The pool is paused and no collateral is listed; every write is expected to revert until governance acts. This panel reads the live contracts.</p>
 </main>
 <script type="module">
-  import { createPublicClient, createWalletClient, custom, http, parseUnits, formatUnits, defineChain } from "https://esm.sh/viem@2.21.0";
+  import { createPublicClient, createWalletClient, custom, http, parseUnits, formatUnits, defineChain, parseAbi, encodeFunctionData } from "https://esm.sh/viem@2.21.0";
   const chain = defineChain({ id: 42161, name: "arbitrum", nativeCurrency: { name: "ETH", symbol: "ETH", decimals: 18 }, rpcUrls: { default: { http: ["https://arb1.arbitrum.io/rpc"] } } });
   const pub = createPublicClient({ chain, transport: http("https://arb1.arbitrum.io/rpc") });
   const POOL = "0x619e8fc81444cb879d49f4072b055c8cb916661e";
   const REGISTRY = "0x960b6c897e186e5e2d0cc66486fe36ea6d04580f";
   const USDC = "0xaf88d065e77c8cC2239327C5EDb3A432268e5831";
+  const CORE = "0x61de052af7cb7dc957a07b1e6298152bb851cbbb";
+  const FEED_ADAPTER = "0x775d686c5849f1112b578304695dc760fc23e355";
+  const MULTICALL3 = "0xcA11bde05977b3631167028862bE2a173976CA11";
   const POOL_ABI = [
     { name: "paused", type: "function", stateMutability: "view", inputs: [], outputs: [{ type: "bool" }] },
     { name: "allowed", type: "function", stateMutability: "view", inputs: [{ type: "address" }], outputs: [{ type: "bool" }] },
@@ -85,10 +98,43 @@
     { name: "approve", type: "function", stateMutability: "nonpayable", inputs: [{ type: "address" }, { type: "uint256" }], outputs: [{ type: "bool" }] },
   ];
   const REG_ABI = [{ name: "count", type: "function", stateMutability: "view", inputs: [], outputs: [{ type: "uint256" }] }];
+  const CORE_VIEW_ABI = [
+    { name: "lastOracleUpdate", type: "function", stateMutability: "view", inputs: [], outputs: [{ type: "uint64" }] },
+    { name: "currentPpi", type: "function", stateMutability: "view", inputs: [], outputs: [{ type: "uint64" }] },
+  ];
+  const ADAPTER_ABI = [
+    { name: "price", type: "function", stateMutability: "view", inputs: [], outputs: [{ type: "uint256" }, { type: "uint8" }] },
+  ];
+  const SIGNED_CORE_ABI = parseAbi([
+    "function updatePriceSigned((uint256 index, uint64 price, uint64 volatility, uint64 liquidity, uint8 riskState, uint64 timestamp) p, bytes sigs)",
+  ]);
+  const MC_ABI = parseAbi([
+    "function aggregate3((address target, bool allowFailure, bytes callData)[] calls) payable returns ((bool success, bytes returnData)[] returnData)",
+  ]);
+  const RISK = ["normal", "caution", "frozen"];
   const $ = (id) => document.getElementById(id);
   const log = (t) => ($("log").textContent = t);
+  const rlog = (t) => ($("rlog").textContent = t);
   const fmt = (v, d = 2) => Number(formatUnits(v, 6)).toLocaleString(undefined, { maximumFractionDigits: d });
-  let account = null, wallet = null;
+  let account = null, wallet = null, batch = null;
+
+  async function readOracle() {
+    try {
+      const [pp, last, ppi] = await Promise.all([
+        pub.readContract({ address: FEED_ADAPTER, abi: ADAPTER_ABI, functionName: "price" }),
+        pub.readContract({ address: CORE, abi: CORE_VIEW_ABI, functionName: "lastOracleUpdate" }),
+        pub.readContract({ address: CORE, abi: CORE_VIEW_ABI, functionName: "currentPpi" }),
+      ]);
+      const price = pp[0], risk = Number(pp[1]);
+      const ageH = ((Date.now() / 1000 - Number(last)) / 3600).toFixed(1);
+      $("oracle").textContent =
+        "on-chain PPI " + (Number(ppi) / 1e6).toFixed(6) + " · index age " + ageH + " h" +
+        " · data quality " + (RISK[risk] ?? risk) + " (" + risk + ")" +
+        " · collateral feed price $" + Number(formatUnits(price, 18)).toLocaleString(undefined, { maximumFractionDigits: 2 });
+    } catch (e) {
+      $("oracle").textContent = "oracle read failed: " + (e.shortMessage || e.message);
+    }
+  }
 
   async function read() {
     const [paused, total, debt, rate, count] = await Promise.all([
@@ -109,6 +155,7 @@
       ? "pool open but no collateral listed — borrowing is impossible"
       : "pool open";
     if (account) await readPos();
+    await readOracle();
   }
 
   async function readPos() {
@@ -158,6 +205,50 @@
   $("rep").onclick = async () => { try { if (!need()) return;
     const d = await pub.readContract({ address: POOL, abi: POOL_ABI, functionName: "debtOf", args: [account] });
     if (d === 0n) return log("no debt"); await send(USDC, ERC20, "approve", [POOL, d]); await send(POOL, POOL_ABI, "repay", [d]); } catch (e) { log(e.shortMessage || e.message); } };
+
+  // ---- consumer-paid index refresh (pull oracle): fetch signed batch, submit in one Multicall3 tx
+  $("rfetch").onclick = async () => {
+    try {
+      batch = null; $("rsubmit").disabled = true;
+      rlog("fetching signed batch…");
+      const r = await fetch("/api/v1/price-signed", { headers: { "cache-control": "no-cache" } });
+      const feed = await r.json();
+      if (!r.ok || !feed.payloads?.length) return rlog("feed unavailable: " + JSON.stringify(feed.error || feed).slice(0, 160));
+      const last = await pub.readContract({ address: CORE, abi: CORE_VIEW_ABI, functionName: "lastOracleUpdate" });
+      const usable = feed.payloads.filter((p) => BigInt(p.timestamp) > BigInt(last));
+      const ageH = ((Date.now() / 1000 - Number(last)) / 3600).toFixed(1);
+      if (!usable.length) return rlog("already fresh — the on-chain timestamp is at or ahead of this batch (age " + ageH + " h)");
+      const newest = BigInt(usable[usable.length - 1].timestamp);
+      const lead = Number(newest) - Math.floor(Date.now() / 1000);
+      batch = { core: feed.core, payloads: usable };
+      rlog("batch of " + usable.length + " signed prices (" + feed.generatedAt + ") — on-chain index is " + ageH + " h old; submitting moves it " + (lead > 0 ? "+" + lead + "s ahead" : Math.abs(lead) + "s behind") + ". Click submit to pay the gas.");
+      $("rsubmit").disabled = false;
+    } catch (e) { rlog("fetch failed: " + (e.shortMessage || e.message)); }
+  };
+
+  $("rsubmit").onclick = async () => {
+    try {
+      if (!batch) return rlog("fetch a signed batch first");
+      if (!wallet) return rlog("connect a wallet first (connect wallet in the panel above)");
+      const calls = batch.payloads.map((p) => ({
+        target: batch.core,
+        allowFailure: true,
+        callData: encodeFunctionData({
+          abi: SIGNED_CORE_ABI,
+          functionName: "updatePriceSigned",
+          args: [{ index: BigInt(p.index), price: BigInt(p.price), volatility: BigInt(p.volatility), liquidity: BigInt(p.liquidity), riskState: Number(p.riskState), timestamp: BigInt(p.timestamp) }, p.sig],
+        }),
+      }));
+      rlog("submitting " + calls.length + " prices in one transaction… confirm in your wallet");
+      const hash = await wallet.writeContract({ address: MULTICALL3, abi: MC_ABI, functionName: "aggregate3", args: [calls], gas: 3_500_000n });
+      rlog("tx " + hash.slice(0, 14) + "… waiting for confirmation");
+      const rc = await pub.waitForTransactionReceipt({ hash });
+      const accepted = rc.logs.filter((l) => l.address.toLowerCase() === batch.core.toLowerCase()).length;
+      rlog("tx " + hash.slice(0, 14) + "… " + rc.status + " — " + accepted + " of " + calls.length + " prices accepted on-chain (gas " + rc.gasUsed + "). The index is now as fresh as the timestamp you just paid for.");
+      batch = null; $("rsubmit").disabled = true;
+      await read();
+    } catch (e) { rlog("submit failed: " + (e.shortMessage || e.message).slice(0, 200)); }
+  };
 
   await read();
   setInterval(read, 20000);
