@@ -370,5 +370,11 @@
   "ppi": 0.923339,
   "risk": null,
   "assets": 14
+ },
+ {
+  "date": "2027-01-01",
+  "ppi": 0.923339,
+  "risk": null,
+  "assets": 14
  }
 ]
