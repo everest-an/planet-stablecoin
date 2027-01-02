@@ -1,0 +1,149 @@
+{
+ "oracle": "0x0daf541ef7e41402070bc549f91475ab368d1824",
+ "core": "0x61DE052aF7cb7Dc957A07b1e6298152bb851CBBB",
+ "chainId": 42161,
+ "signer": "0xBf0D7119F553eB5f85C9806f0849f9c86a9B768C",
+ "generatedAt": "2027-01-02T03:14:24.459Z",
+ "payloads": [
+  {
+   "index": 0,
+   "symbol": "CL=F",
+   "price": "80640000",
+   "volatility": "0",
+   "liquidity": "1000000",
+   "riskState": 0,
+   "timestamp": "1798859779",
+   "sig": "0x9c1cce0100b5d757702205d73626c082f8c835af5d580db913cc9953bccf72777717993532fcb5a55712668ad593174552b58bc80223be669f34ec9017e603f01bf3d118ce3b8ba23d9041f21da3a889c249bd3123306b1a4f8aa80e422e74adc3180b1593a9c5130a482d13abad2673a7faca01d1d96991a81cba202e2c8c1aa91b"
+  },
+  {
+   "index": 1,
+   "symbol": "BZ=F",
+   "price": "90260000",
+   "volatility": "0",
+   "liquidity": "1000000",
+   "riskState": 0,
+   "timestamp": "1798859780",
+   "sig": "0x108c3097ce4ba3d3ffdae0b8b7d36b9e08d414a6e100078da70af12edf0330083123485b68188f7dabe689e3422073aab76c051945c30bfb008161eee0155dc21caa1ba83899b9f8eab483e39ffa748bd7eb56bf5c50aa29a961692db6291b5eeb447368dce6f3b35970d26b19dbda6a71c276c35703c70d41a269d9938cce25581c"
+  },
+  {
+   "index": 2,
+   "symbol": "NG=F",
+   "price": "2697000",
+   "volatility": "0",
+   "liquidity": "1000000",
+   "riskState": 1,
+   "timestamp": "1798859781",
+   "sig": "0xa6842a885a8f6e5f6972af369bc685256a9f2f84403eeb45295bfe6fbb8acd7f61b3b1dd3f2b5c533a56c1a6c0256db5cb37705d31c912c43970a0ff21027c081bb0132e4491a92e83dada90c539caf3b3cb98a22d9ecac50e8534b407b951e9611fb4c6667a5d9a9604d1bad78a39e0f7e4b37b9423c421fdd8f92e4e5fa07bde1b"
+  },
+  {
+   "index": 3,
+   "symbol": "GC=F",
+   "price": "3588900000",
+   "volatility": "0",
+   "liquidity": "1000000",
+   "riskState": 0,
+   "timestamp": "1798859782",
+   "sig": "0x93def5674266234b6b16b231867b64e223cdd7735f9f83b221c5b48a8ad04f3167c169d99f263eb045c8835f117ae93d2d558a7088f719d6e93df4dc3703101c1b035fa88b45da0d03ae90c6f31d16d5c1259e95c491848f2d64621f43cfaa9f0b28a2f4253c76877857fe7c34b909d2ee550711b9012bf9514bb8338e44ea9a741c"
+  },
+  {
+   "index": 4,
+   "symbol": "SI=F",
+   "price": "42540000",
+   "volatility": "0",
+   "liquidity": "1000000",
+   "riskState": 0,
+   "timestamp": "1798859783",
+   "sig": "0xe5a65d4765f5f625c4c1ead16d955752ec3a2c9e22478235d1b5222dff98dd4d3e589594ea21d9d89aa553d5db49042bdae1a46a306cfef710da11404a9383a21ce938942a1259a22c35b3bdd11e306eb5557027719ed314695e4f23b7261e6119199816294e02eba87a9c920a9fd334141022ba77271f3d2139963b415ca5d53d1c"
+  },
+  {
+   "index": 5,
+   "symbol": "HG=F",
+   "price": "6026000",
+   "volatility": "0",
+   "liquidity": "1000000",
+   "riskState": 0,
+   "timestamp": "1798859784",
+   "sig": "0xb980fa593031b36c25a7150e743637300d9bdf61f6f9661f8b3197dec1bf45be7f9f4cac877a84a714b9f88df4232ebce546963b03ef40e079a72db5405f06991bcd8e5d023adfc868350b807ac2d85351123515da2d4c13fe13b07793631ffffe1112907b8a4bdf29ec498e3531513348ead3776e0321c6322b48fd007fa621ba1c"
+  },
+  {
+   "index": 6,
+   "symbol": "ZW=F",
+   "price": "547750000",
+   "volatility": "0",
+   "liquidity": "1000000",
+   "riskState": 0,
+   "timestamp": "1798859785",
+   "sig": "0xc4fb8b91b3429e04c6c874e3fc21028d1c34bd15b4868ab0cea0ab100c85c1b21ea8880b5e385c56867b58f6bd47d5f5fd2df27cdef28209d4ca3ac2a54fe16e1b4204a28f97651f856adee022c1f84eb3e3021e7a2440a2f905409bba8b71a3c5262b8ffd01c1811817b8a622d59abf2d5a1c104aa2c916ea804ae317080e816e1b"
+  },
+  {
+   "index": 7,
+   "symbol": "ZC=F",
+   "price": "441750000",
+   "volatility": "0",
+   "liquidity": "1000000",
+   "riskState": 0,
+   "timestamp": "1798859786",
+   "sig": "0x1a663cc085de011c9ef66857871bd75e216dc0215f837370bd6c0465cdab22360677b5ea778a35a86c4f8ef4804bc64d17c3e35ac1cdb1e1460cc864cbf348c91bb5434528dd2647f1d2aafb863aaedbe20713f43f049d5f75df9b3b34448cdb7c059c6b981e9979152804601ffd1c466f9a6cacb9810d543f0a2dad54fd4b5ac71b"
+  },
+  {
+   "index": 8,
+   "symbol": "ZS=F",
+   "price": "1268750000",
+   "volatility": "0",
+   "liquidity": "1000000",
+   "riskState": 0,
+   "timestamp": "1798859787",
+   "sig": "0xfc243be392f9ce264f2d55b6218ba8b5e2f5284dad5b59fa094d707f08fd709f249a0396a3ba90396270b18c2662f6f059e20b701d9d9ca99cd3861fbab571e11c747423e3b28088e2e59af8a279a44ea755f5d5ae191e3f05b6b4b198d6acf8625568c1467a28a84353f9183904f220c1e7e870226841d046f57d144c3242f8ac1c"
+  },
+  {
+   "index": 9,
+   "symbol": "KC=F",
+   "price": "273550000",
+   "volatility": "0",
+   "liquidity": "1000000",
+   "riskState": 1,
+   "timestamp": "1798859788",
+   "sig": "0x5a6a33aed53df348be32c8492135e624dde0e819ba73fa12dad6eff16880bb0f270a2272b4c27eeefe222d6237b0d6f6a62d78cfdb81c5d2255536548e4390c91be651a18d2cf24cb493376ee8433b5770ec3aae4e7fb9f6309c032f64dda02d605bf728e974d095adfe1741062d88e55d0459e7fad6c839e5b3eae30de17469031b"
+  },
+  {
+   "index": 10,
+   "symbol": "WOOD",
+   "price": "59260000",
+   "volatility": "0",
+   "liquidity": "1000000",
+   "riskState": 0,
+   "timestamp": "1798859789",
+   "sig": "0x3deea77879548872f21712d7497a0a6ed8d403ebb230e7ae230b1a8e48cb70112fdcacfaff81080dbd1d24e7a017da62f7dce88d59afc1f497186b61cd56e0561bdd1861c3a243f034d0cde57ed328c72b6b20ef74fcd044a04cc2404005b2e8d81fa50141fa1661acec44ef1d6a22e6237da48b7ff0d97f9f33e0e63d3d14a2901c"
+  },
+  {
+   "index": 11,
+   "symbol": "LIT",
+   "price": "55540000",
+   "volatility": "0",
+   "liquidity": "1000000",
+   "riskState": 0,
+   "timestamp": "1798859790",
+   "sig": "0x6c3c740c69f3ec552a08d44bd215da2368fadac679cbc70cccd2af0f0239a6ea062e05533e61efa3a2cd9f7823b56a13dacb0318f21c1061e2b1290b07c4233f1c9ba3a64ab1ffebaaa66dd0a6b00f5ce01c2eaae6c415b116ca1dce2d9857e277608955d02e9bea82c7fa08a8638c1417ea7385a3905ef25b7979cffe416df7f51b"
+  },
+  {
+   "index": 12,
+   "symbol": "PHO",
+   "price": "74170000",
+   "volatility": "0",
+   "liquidity": "1000000",
+   "riskState": 0,
+   "timestamp": "1798859791",
+   "sig": "0x7870a2bbf801d499e3fb0d2e03c35025e0a4006c1aadb4c1de3eb1602a1040b31eb79aa5131ad6df787a0e2a73de1b1cdba53e6b4998c7011f22f14f97c4eb1f1c010093678c4dd53a07a4f809a821ed4a9736347ce2ce114a16494d4b0c0796ef7770482f6d32f4cde560b4b3e09c4a7322689b6dadc6bd60ce0309cf6f4a78241c"
+  },
+  {
+   "index": 13,
+   "symbol": "KRBN",
+   "price": "27685000",
+   "volatility": "0",
+   "liquidity": "1000000",
+   "riskState": 0,
+   "timestamp": "1798859792",
+   "sig": "0x5b7eafb303019e0ef1c6affd4f9a290e60bb4ffa2a544e732de80d9d70ee7c166b76b7a03dab246cf8ab83d05852bcf863d0973f98a231cc5bc4d0c2a9e56b9c1b70b9b223957a0eadcfe553ba5fb8caca09aca8224a8086d8dd441e6dfdba8015701259645b9930107cabc3e58fce3638eddecf48df1f58d8a9141f92c7b0ed481c"
+  }
+ ]
+}
